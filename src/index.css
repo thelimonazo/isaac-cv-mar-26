@@ -1,68 +1,359 @@
+/* ============================================================
+   Global Reset & Base
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  --color-text:        #111111;
+  --color-text-muted:  #444444;
+  --color-border:      #cccccc;
+  --color-bg:          #ffffff;
+  --color-accent:      #1a1a1a;
+  --color-ui-bg:       #f5f5f5;
+  --color-ui-border:   #dddddd;
+  --color-btn-hover:   #e8e8e8;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  --font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono:   ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --max-width: 860px;
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.75rem;
+  --spacing-xl: 2.5rem;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.app-wrapper {
   min-height: 100vh;
+  background-color: var(--color-ui-bg);
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* ============================================================
+   Top Bar (UI only – hidden on print)
+   ============================================================ */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-ui-border);
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-family);
+  font-size: 0.85rem;
   font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-ui-border);
+  border-radius: 4px;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.btn:hover {
+  background-color: var(--color-btn-hover);
+}
+
+.btn--active {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  border-color: var(--color-accent);
+}
+
+.btn--active:hover {
+  background-color: #333333;
+}
+
+/* ============================================================
+   CV Document
+   ============================================================ */
+.cv-document {
+  max-width: var(--max-width);
+  margin: var(--spacing-xl) auto;
+  padding: var(--spacing-xl) var(--spacing-xl);
+  background-color: var(--color-bg);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* ============================================================
+   CV Header (name + contact)
+   ============================================================ */
+.cv-header {
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.cv-name {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+  line-height: 1.2;
+}
+
+.cv-title,
+.cv-contact{
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  margin-top: var(--spacing-xs);
+  font-weight: 400;
+}
+
+.cv-contact > a {
+  color: var(--color-accent);
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+/* ============================================================
+   CV Sections
+   ============================================================ */
+.cv-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.cv-section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+}
+
+/* ============================================================
+   Markdown Rendered Content
+   ============================================================ */
+.cv-content h1 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--spacing-xs);
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-md);
+}
+
+.cv-content h1:first-child {
+  margin-top: 0;
+}
+
+.cv-content h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-xs);
+}
+
+.cv-content h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-top: var(--spacing-md);
+  margin-bottom: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cv-content p {
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+}
+
+.cv-content ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.cv-content li {
+  margin-bottom: var(--spacing-xs);
+  font-size: 0.9375rem;
+  color: var(--color-text);
+}
+
+.cv-content strong {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.cv-content em {
+  font-style: italic;
+}
+
+.cv-content code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: var(--color-ui-bg);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+/* Job / project entry title (mapped from markdown h2) */
+.cv-entry-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-xs);
+}
+
+/* Sub-label: responsibilities, achievements (mapped from markdown h3) */
+.cv-entry-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-top: var(--spacing-md);
+  margin-bottom: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Job entry grouping */
+.cv-content h2 + p {
+  margin-top: 0;
+}
+
+/* ============================================================
+   Loading / Error states
+   ============================================================ */
+.cv-loading,
+.cv-error {
+  max-width: var(--max-width);
+  margin: var(--spacing-xl) auto;
+  padding: var(--spacing-xl);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   Print Styles
+   ============================================================ */
+@media print {
+  @page {
+    margin: 1.5cm 1.8cm;
+    size: letter;
   }
-  a:hover {
-    color: #747bff;
+
+  html, body {
+    font-size: 7pt;
+    background: #fff !important;
+    color: #000 !important;
   }
-  button {
-    background-color: #f9f9f9;
+
+  .top-bar {
+    display: none !important;
+  }
+
+  .app-wrapper {
+    background: #fff !important;
+  }
+
+  .cv-document {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .cv-name {
+    font-size: 16pt;
+    color: #000 !important;
+  }
+
+  .cv-title {
+    color: #333 !important;
+  }
+
+  .cv-content h1 {
+    color: #333 !important;
+    border-bottom-color: #999 !important;
+    font-size: 8pt;
+  }
+
+  .cv-content h2,
+  .cv-entry-title {
+    font-size: 11pt;
+    color: #000 !important;
+  }
+
+  .cv-content h3,
+  .cv-entry-label {
+    font-size: 9pt;
+    color: #444 !important;
+  }
+
+  .cv-content p,
+  .cv-content li {
+    font-size: 10pt;
+    color: #000 !important;
+  }
+
+  .cv-content strong {
+    color: #000 !important;
+  }
+
+  .cv-header {
+    border-bottom-color: #000 !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+
+  /* Avoid page breaks inside job entries */
+  .cv-content h2,
+  .cv-content h3,
+  .cv-entry-title,
+  .cv-entry-label,
+  .cv-section-title {
+    page-break-after: avoid;
+  }
+
+  .cv-content ul,
+  .cv-content p {
+    page-break-inside: avoid;
   }
 }
