@@ -1,4 +1,6 @@
 import { useNavigate, useParams } from 'react-router-dom'
+import { HiOutlineLanguage } from "react-icons/hi2";
+import { FiPrinter } from "react-icons/fi";
 
 /**
  * TopBar – UI controls (language switcher + print).
@@ -22,7 +24,9 @@ export default function TopBar() {
   return (
     <nav className="top-bar" aria-label="CV controls">
       {/* Language switcher */}
-      <span aria-hidden="true" style={{ fontSize: '1.1rem', marginRight: '0.25rem' }}>🌐</span>
+      <span aria-hidden="true" style={{ fontSize: '1.1rem', marginRight: '0.25rem' }}>
+        <HiOutlineLanguage /> 
+      </span>
 
       <button
         className={`btn${isEn ? ' btn--active' : ''}`}
@@ -53,7 +57,7 @@ export default function TopBar() {
         onClick={handlePrint}
         aria-label="Print CV"
       >
-        🖨 Print CV
+        <FiPrinter /> Print CV
       </button>
     </nav>
   )
